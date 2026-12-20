@@ -42,7 +42,7 @@
 │   ├── quality/             # Контроль качества (эвристики, коды причин)
 │   ├── errors.py            # Единый формат ошибок API
 │   └── static/              # Веб-панель: index.html, css/styles.css, js/app.js
-├── tests/                   # Автоматические тесты (93 теста, GenAPI — моки)
+├── tests/                   # Автоматические тесты (103 теста, GenAPI — моки)
 ├── tests_data/              # 10 тестовых ТЗ для проверок (specs.jsonl)
 ├── docs/                    # Документация: PROJECT_SPEC, ARCHITECTURE,
 │                            #   API_SPEC, DATA_MODEL, AI_REVIEW_SCHEMA.json
@@ -251,7 +251,7 @@ python -m pytest -q
 python -m pytest tests/test_export.py -q
 ```
 
-Ожидаемый результат: **все тесты пройдены** (текущее количество — см. вывод `python -m pytest -q`).
+Ожидаемый результат: **103 теста пройдено** (вывод `python -m pytest -q` — `103 passed`).
 
 ## Журнал аудита и тестовые сценарии
 
