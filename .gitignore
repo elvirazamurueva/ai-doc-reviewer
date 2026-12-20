@@ -1,0 +1,40 @@
+# Виртуальное окружение
+.venv/
+venv/
+
+# Секреты и локальная конфигурация
+.env
+.env.*
+!.env.example
+.env.local
+
+# База данных и служебные данные
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Логи и временные файлы
+*.log
+logs/
+*.tmp
+*.bak
+*.swp
+
+# Среды IDE
+.idea/
+.vscode/
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-рецензент документов и технических заданий</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="top-loader" id="top-loader" aria-hidden="true"></div>
+
+    <header class="app-header">
+        <div class="app-header__inner">
+            <div class="brand">
+                <div class="brand__logo" aria-hidden="true">ИИ</div>
+                <div>
+                    <h1 class="brand__title">ИИ-рецензент документов и технических заданий</h1>
+                    <p class="brand__subtitle">Анализ ТЗ: риски, пробелы, вопросы заказчику и критерии приёмки</p>
+                </div>
+            </div>
+            <nav class="nav" aria-label="Основная навигация">
+                <button type="button" class="nav__btn is-active" data-section="documents">Документы</button>
+                <button type="button" class="nav__btn" data-section="reviews">Рецензии</button>
+                <button type="button" class="nav__btn" data-section="analysis">Просмотр рецензии</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Раздел «Документы» -->
+        <section class="section is-active" id="section-documents" aria-labelledby="documents-heading">
+            <div class="card">
+                <h2 id="documents-heading">Новое техническое задание</h2>
+                <form id="document-form" novalidate>
+                    <div class="field">
+                        <label for="document-title">Название документа</label>
+                        <input id="document-title" name="title" type="text" maxlength="200"
+                               placeholder="Например: ТЗ на разработку портала самообслуживания"
+                               autocomplete="off" required>
+                    </div>
+                    <div class="field">
+                        <label for="document-text">Текст технического задания</label>
+                        <textarea id="document-text" name="text" rows="10"
+                                  placeholder="Вставьте полный текст технического задания..." required></textarea>
+                        <div class="field__hint">
+                            <span id="char-counter">0 символов</span>
+                            <span id="char-limit"></span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn--primary" id="create-document-btn">Сохранить документ</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="section-head">
+                <h2>Сохранённые документы</h2>
+                <button type="button" class="btn btn--ghost" id="refresh-documents-btn">Обновить</button>
+            </div>
+            <div id="documents-list" class="list" aria-live="polite"></div>
+        </section>
+
+        <!-- Раздел «Рецензии»: список результатов, отметка «Требует проверки», открытие рецензии -->
+        <section class="section" id="section-reviews" aria-labelledby="reviews-heading">
+            <div class="section-head">
+                <h2 id="reviews-heading">Рецензии</h2>
+                <button type="button" class="btn btn--ghost" id="refresh-reviews-btn">Обновить</button>
+            </div>
+
+            <div class="card filters" role="search" aria-label="Фильтры рецензий">
+                <div class="field field--inline">
+                    <label for="filter-needs-review">Ручная проверка</label>
+                    <select id="filter-needs-review">
+                        <option value="">Все рецензии</option>
+                        <option value="true">Требует проверки</option>
+                        <option value="false">Без ручной проверки</option>
+                    </select>
+                </div>
+                <div class="field field--inline">
+                    <label for="filter-document">Документ</label>
+                    <select id="filter-document">
+                        <option value="">Все документы</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="reviews-list" class="list" aria-live="polite"></div>
+        </section>
+
+        <!-- Раздел «Просмотр рецензии»: подробный результат анализа -->
+        <section class="section" id="section-analysis" aria-labelledby="analysis-heading">
+            <div class="section-head">
+                <h2 id="analysis-heading">Просмотр рецензии</h2>
+            </div>
+            <div id="analysis-container" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <!-- Диалог просмотра полного текста документа -->
+    <dialog class="dialog" id="document-dialog" aria-labelledby="dialog-title">
+        <div class="dialog__header">
+            <div>
+                <h3 id="dialog-title" class="dialog__title"></h3>
+                <p id="dialog-meta" class="dialog__meta"></p>
+            </div>
+            <button type="button" class="icon-btn" id="dialog-close" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="dialog__body">
+            <pre id="dialog-text" class="document-text"></pre>
+        </div>
+        <div class="dialog__footer">
+            <button type="button" class="btn btn--ghost" id="dialog-close-btn">Закрыть</button>
+            <button type="button" class="btn btn--primary" id="dialog-review-btn">Запустить ИИ-анализ</button>
+        </div>
+    </dialog>
+
+    <div class="toasts" id="toasts" aria-live="assertive" aria-atomic="false"></div>
+
+    <script src="/static/js/app.js" defer></script>
+</body>
+</html>

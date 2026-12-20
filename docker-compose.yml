@@ -1,0 +1,47 @@
+# Запуск приложения «ИИ-рецензент документов и технических заданий» в Docker.
+# Переменные окружения (включая GENAPI_API_KEY) читаются из файла .env на хосте
+# через env_file — сам файл .env в Docker-образ не копируется.
+#
+# Команды:
+#   docker compose up -d --build   — собрать и запустить
+#   docker compose ps              — статус и healthcheck
+#   docker compose logs -f         — логи
+#   docker compose stop / start    — остановить / запустить
+#   docker compose down            — остановить и удалить контейнер (данные в ./data сохраняются)
+
+# Имя проекта задаётся явно: каталог может содержать пробелы и кириллицу,
+# и автоматическое имя проекта Compose в таком случае не строится.
+name: ai-doc-reviewer
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-doc-reviewer:latest
+    container_name: ai-doc-reviewer
+    ports:
+      # На хосте порт 8002 (8000 занят контейнером mini-crm, 8001 — другим проектом);
+      # внутри контейнера приложение по-прежнему слушает 8000.
+      - "8002:8000"
+    # Переменные из .env (файл должен существовать на хосте; см. .env.example)
+    env_file:
+      - .env
+    environment:
+      # Путь к SQLite-базе внутри контейнера. Каталог /app/data смонтирован
+      # из ./data, поэтому база сохраняется между перезапусками контейнера.
+      DATABASE_URL: sqlite:////app/data/app.db
+    volumes:
+      # Постоянное подключение каталога данных (SQLite: app.db)
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).getcode() == 200 else 1)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

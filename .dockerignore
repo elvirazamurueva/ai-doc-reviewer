@@ -1,0 +1,46 @@
+# Файлы и каталоги, которые НЕ попадают в контекст сборки Docker-образа.
+
+# Секреты и локальная конфигурация (передаются в контейнер через env_file, а не копируются)
+.env
+.env.*
+!.env.example
+
+# Виртуальные окружения Python
+.venv/
+venv/
+env/
+
+# Локальная база данных и служебные данные (подключается через volume ./data:/app/data)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Кэш Python и pytest
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Файлы Git
+.git/
+.gitignore
+.gitattributes
+
+# Среды IDE
+.idea/
+.vscode/
+
+# Файлы Docker (не нужны внутри образа)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Тестовые данные и тесты в образ не копируются (запускаются локально)
+tests/
+tests_data/
+pytest.ini

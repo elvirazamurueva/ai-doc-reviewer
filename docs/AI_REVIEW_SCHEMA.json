@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/ai_review_result.json",
+  "title": "AIReviewResult",
+  "description": "Строгая схема результата ИИ-рецензирования. Служебные поля reason_codes и error в ответ модели не входят и хранятся отдельно в метаданных рецензии и аудите.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "summary",
+    "risks",
+    "missing_requirements",
+    "questions_to_client",
+    "acceptance_criteria",
+    "confidence",
+    "needs_review"
+  ],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Краткое содержание документа."
+    },
+    "risks": {
+      "type": "array",
+      "description": "Риски, опирающиеся на исходный текст.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "description"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["low", "medium", "high"],
+            "description": "Уровень критичности риска."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Описание риска со ссылкой на исходный текст."
+          }
+        }
+      }
+    },
+    "missing_requirements": {
+      "type": "array",
+      "description": "Реальные пробелы документа (недостающие требования).",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "questions_to_client": {
+      "type": "array",
+      "description": "Вопросы заказчику для устранения неопределённости.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "description": "Проверяемые критерии приёмки.",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Уверенность модели в результате."
+    },
+    "needs_review": {
+      "type": "boolean",
+      "description": "Признак необходимости ручной проверки."
+    }
+  }
+}
